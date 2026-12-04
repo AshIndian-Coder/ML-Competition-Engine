@@ -46,3 +46,8 @@ outputs/submissions/*
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+data/
+artifacts/
+*.zip
+*.npy
