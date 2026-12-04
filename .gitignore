@@ -22,14 +22,6 @@ dist/
 *.egg-info/
 .eggs/
 
-data/raw/*
-data/interim/*
-data/processed/*
-data/cache/*
-
-artifacts/runs/*
-artifacts/worker_packages/outgoing/*
-artifacts/worker_packages/incoming/*
 
 outputs/reports/*
 outputs/submissions/*
@@ -43,11 +35,5 @@ outputs/submissions/*
 *.joblib
 *.optuna.db
 
-.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
-
-data/
-artifacts/
-*.zip
-*.npy
