@@ -1,0 +1,19 @@
+model_family: "random_forest"
+parameters:
+  n_estimators:
+    type: "int"
+    low: 50
+    high: 400
+    step: 50
+  max_depth:
+    type: "int"
+    low: 4
+    high: 20
+  min_samples_split:
+    type: "int"
+    low: 2
+    high: 12
+  min_samples_leaf:
+    type: "int"
+    low: 1
+    high: 8

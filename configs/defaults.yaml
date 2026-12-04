@@ -1,0 +1,50 @@
+engine_version: "1.3.0"
+seed: 42
+deterministic: true
+paths:
+  data_dir: "data"
+  artifacts_dir: "artifacts"
+  outputs_dir: "outputs"
+validation:
+  strategy: "kfold"
+  n_splits: 5
+  shuffle: true
+  seed: 42
+preprocessing:
+  numeric_imputer: "median"
+  numeric_scaler: "standard"
+  categorical_imputer: "most_frequent"
+  categorical_encoder: "ordinal"
+  image_size: [64, 64]
+  augment_train: false
+  signal_window_size: 64
+  signal_stride: 32
+features:
+  enable_tabular_interactions: true
+  enable_missing_indicators: true
+  enable_timeseries_stats: true
+  enable_timeseries_fft: true
+training:
+  save_models: true
+  save_preprocessing: true
+  save_checkpoints: true
+  batch_size: 64
+  max_epochs: 15
+  learning_rate: 0.001
+optimization:
+  n_trials: 15
+  timeout_seconds: 600
+  sampler: "tpe"
+ensemble:
+  default_strategy: "weighted"
+  allow_stacking: true
+  min_models: 2
+competition_ops:
+  reserve_inference_minutes: 30
+  reserve_submission_minutes: 15
+  max_daily_submissions: 5
+  allow_external_data: false
+  allow_pretrained_weights: true
+reproduction:
+  rtol: 0.0001
+  atol: 0.00001

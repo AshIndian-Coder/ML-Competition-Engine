@@ -1,0 +1,12 @@
+runtime_name: "kaggle"
+platform: "kaggle"
+device_preference: "auto"
+cpu_fallback: true
+max_cpu_workers: 4
+max_ram_gb: 28.0
+max_vram_gb: 15.0
+default_batch_size: 64
+min_batch_size: 8
+offline_mode: true
+kaggle_input_root: "/kaggle/input"
+kaggle_working_root: "/kaggle/working"

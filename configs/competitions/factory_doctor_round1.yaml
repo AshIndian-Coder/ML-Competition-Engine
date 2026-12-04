@@ -1,0 +1,58 @@
+engine_version: "1.3.0"
+seed: 42
+deterministic: true
+
+validation:
+  strategy: "stratified_kfold"
+  n_splits: 5
+  shuffle: true
+  seed: 42
+
+paths:
+  data_dir: "data"
+  artifacts_dir: "artifacts"
+  outputs_dir: "outputs"
+
+features:
+  timeseries_feature_profile: "factory_doctor_vibration"
+
+competition_ops:
+  max_daily_submissions: 5
+  allow_external_data: false
+  allow_pretrained_weights: false
+
+competition_id: "factory_doctor_round1"
+title: "Factory Doctor — Hack4Hack Round 1"
+task_type: "multiclass"
+modality: "timeseries"
+id_column: "id"
+target_columns:
+  - "label"
+class_labels:
+  - "bearing_fault"
+  - "healthy"
+  - "imbalance"
+  - "looseness"
+  - "misalignment"
+metric: "f1_macro"
+ignore_columns: []
+candidate_models:
+  - "feature_based"
+  - "catboost"
+  - "cnn_1d"
+
+dataset:
+  train_path: "factory_doctor_round1/train_machines.csv"
+  test_path: "factory_doctor_round1/test_machines.csv"
+  sample_submission_path: "factory_doctor_round1/sample_submission.csv"
+  signal_path: "factory_doctor_round1/train_vibration.npy"
+  test_signal_path: "factory_doctor_round1/test_vibration.npy"
+  auxiliary_paths:
+    bearings: "factory_doctor_round1/bearings.csv"
+  dataset_version: "round1_release_2026_12_02"
+
+submission:
+  id_column: "id"
+  target_columns:
+    - "label"
+  probabilities: false

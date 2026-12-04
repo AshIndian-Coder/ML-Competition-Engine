@@ -1,0 +1,20 @@
+model_family: "catboost"
+parameters:
+  iterations:
+    type: "int"
+    low: 100
+    high: 500
+    step: 50
+  depth:
+    type: "int"
+    low: 4
+    high: 8
+  learning_rate:
+    type: "float"
+    low: 0.01
+    high: 0.2
+    log: true
+  l2_leaf_reg:
+    type: "float"
+    low: 1.0
+    high: 10.0

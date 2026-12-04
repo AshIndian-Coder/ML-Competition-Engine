@@ -1,0 +1,17 @@
+model_family: "catboost"
+modality: "timeseries"
+params:
+  iterations: 1200
+  depth: 7
+  learning_rate: 0.035
+  l2_leaf_reg: 5.0
+  random_seed: 42
+  thread_count: 8
+  loss_function: "MultiClass"
+  eval_metric: "TotalF1:average=Macro"
+  early_stopping_rounds: 150
+  use_best_model: true
+  verbose: 50
+  save_snapshot: true
+  snapshot_interval: 60
+  allow_writing_files: true

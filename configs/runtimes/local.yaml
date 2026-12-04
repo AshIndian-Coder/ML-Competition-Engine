@@ -1,0 +1,10 @@
+runtime_name: "local"
+platform: "local_victus"
+device_preference: "auto"
+cpu_fallback: true
+max_cpu_workers: 4
+max_ram_gb: 20.0
+max_vram_gb: 8.0
+default_batch_size: 64
+min_batch_size: 8
+offline_mode: false
